@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">Register</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Make POST request to /login routs -->
+                  <form action="/register" method="POST">
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name">
+                    </div>
+                    <!-- email -->
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email">
+                    </div>
+                    <!-- password -->
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword" <i class="fas fa-eye"></i> </button>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Confirm Password</label>
+                        <input type="confirm password" class= "form-control" id="confirmPassword" placeholder="Re-Enter your password">
+                        <button class="btn btn-outline-secondary" type="button" id="toggleConfirmPassword" <i class="fas fa-eye"></i> </button>
+                    </div>
+                    <button type="submit" class="btn btn-dark w-100" >Register</button>   
+                    <a class="btn btn-light w-100" href="/login" role="button">Login</a>          
+                    <a class="btn btn-light w-100" href="/" role="button">Home</a>
+                  </form>
+                  <small class=""></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- show password script -->
+
+<script>
+    function setupToggle(inputId, buttonId){
+        const input = document.getElementById(inputId);
+        const button = document.getElementById(buttonId);
+
+        button.addEventListener("click",() =>{
+            const type = input.type === "password" ? "text" :"password";
+            input.type = type;
+            button.innerHTML = type === "password" 
+            ? '<i class="fas fa-eye"></i>'
+            : '<i class="fas fas-eye-slash"></i>';
+        });
+    }
+
+    setupToggle("password", "togglePassword");
+    setupToggle("confirmPassword", "toggleConfirmPassword");
+</script>
+
+<%- include('partials/footer') %>

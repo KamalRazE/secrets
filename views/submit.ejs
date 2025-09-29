@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+
+<div class="container mt-5">
+    <div class="p-5 bg-light rounded-3 text-center shadow-sm">
+        <i class="fas fa-key fa-6x mb-4"></i>
+        <h1 class="display-4">Share a Secret</h1>
+        <p class="secret-text lead">Don't Keep it in — share them anonymously!</p>
+
+        <form action="/submit" method="POST" class="mt-4">
+            <div class="mb-3">
+                <input type="text" class="form-control text-center" name="secret" placeholder="What's are you hiding?" required aria-label="Secret" aria-describedby="submit-button">
+            </div>
+            <button type="submit" class="btn btn-dark px-4">Submit</button>
+            <a class="btn btn-light px-4" href="/" role="button">Home</a>
+        </form>
+    </div>
+</div>
+
+<%- include('partials/footer') %> 
