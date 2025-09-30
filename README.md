@@ -1,1 +1,1 @@
-Liver App = https://secrets-9ywr.onrender.com
+Live App = https://secrets-9ywr.onrender.com
